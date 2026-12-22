@@ -28,7 +28,11 @@ Internship-Data-Analysis-Projects/
 │   └── Internship_scam_analysis.ipynb
 │
 ├── reports/
-│   └── internship_scam_analysis.xlsx
+│   ├── internship_scam_analysis.xlsx
+│   └── generated/              # Created when the notebook runs
+│       ├── charts/
+│       ├── dashboard_preview/
+│       └── exports/
 │
 ├── .gitignore
 ├── README.md
@@ -46,7 +50,7 @@ Internship-Data-Analysis-Projects/
 
 | Folder / file | Purpose |
 |---|---|
-| [Open dashboard](https://htmlpreview.github.io/?https://github.com/ganesh9193singh-sketch/Internship-Data-Analysis-Projects./blob/main/dashboard/index.html) | Opens the interactive dashboard in a browser preview, without showing the HTML source. |
+| [Dashboard](./dashboard/index.html) | Interactive visual summary of selected findings. |
 | [Notebook](./notebooks/Internship_scam_analysis.ipynb) | Python analysis, data checks, visualisations, and findings. |
 | [Raw data](./data/raw/internship_scam_dataset_raw.xlsx) | Original collected case records and supporting reference sheets. |
 | [Processed data](./data/processed/cases_clean.csv) | Cleaned case-level dataset used in the analysis. |
@@ -73,7 +77,7 @@ Internship-Data-Analysis-Projects/
 4. Open `notebooks/Internship_scam_analysis.ipynb` in Jupyter Notebook or JupyterLab.
 5. Run the notebook cells from top to bottom.
 
-The notebook reads the analysis workbook from `reports/internship_scam_analysis.xlsx`. The original source workbook is preserved in `data/raw/`, and the cleaned case-level CSV is in `data/processed/`. Generated charts and exports are saved under `reports/` or `dashboard/` and are excluded from version control where configured.
+The notebook reads the analysis workbook from `reports/internship_scam_analysis.xlsx`. The raw source workbook and cleaned CSV are also provided separately in `data/raw/` and `data/processed/`. Generated charts and exports are saved under `reports/generated/` and are excluded from version control.
 
 ## Key analysis areas
 
