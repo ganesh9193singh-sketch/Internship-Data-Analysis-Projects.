@@ -6,11 +6,13 @@ A student-focused data analysis project examining reported internship, recruitme
 
 ## Open the interactive dashboard
 
-**[Open the live interactive dashboard on GitHub Pages](https://ganesh9193singh-sketch.github.io/Internship-Data-Analysis-Projects./)**
+**[Open the dashboard preview in your browser](https://htmlpreview.github.io/?https://raw.githubusercontent.com/ganesh9193singh-sketch/Internship-Data-Analysis-Projects./main/dashboard/index.html)**
 
-If GitHub Pages is still publishing or the live page is not available yet, use the [browser preview](https://htmlpreview.github.io/?https://github.com/ganesh9193singh-sketch/Internship-Data-Analysis-Projects./blob/main/dashboard/index.html).
+The preview opens the HTML page rather than displaying its source. The charts use Plotly from a public CDN, so an internet connection is required.
 
-The dashboard has colourful interactive Plotly charts with hover details, zoom, pan and chart-image export. It uses a white background and adapts to mobile and desktop screens. An internet connection is required to load Plotly.
+**GitHub Pages:** The repository's Pages site still needs to be enabled once by the repository owner. Open **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**, and save. Then open the Actions tab and rerun **Deploy interactive dashboard to GitHub Pages**. The permanent site will be available at:
+
+<https://ganesh9193singh-sketch.github.io/Internship-Data-Analysis-Projects./>
 
 ## Project folder structure
 
