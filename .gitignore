@@ -1,8 +1,8 @@
 .ipynb_checkpoints/
 __pycache__/
 *.py[cod]
-charts/
-/dashboard/*.png
-exports/
 .DS_Store
 Thumbs.db
+
+# Generated analysis outputs (keep the published dashboard/ folder tracked)
+/reports/generated/
