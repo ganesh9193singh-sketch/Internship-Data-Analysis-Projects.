@@ -1,56 +1,79 @@
 # Internship Scam Analysis
 
-A student-focused data analysis project examining reported internship, recruitment, and related fraud patterns. The project combines a curated case dataset, Excel analysis workbook, Python/Jupyter analysis, and an interactive HTML dashboard.
+A student-focused data analysis project examining reported internship, recruitment, and related fraud patterns. It includes a curated dataset, Excel analysis workbook, Python/Jupyter analysis, and an interactive HTML dashboard.
 
-> **Scope and interpretation:** This is a descriptive case-study project, not a representative survey and not a trained machine-learning fraud detector. The dataset contains 24 selected records, including documented victim cases, police cases, institutional advisories, case studies, and one illustrative example. Results describe only the records collected for this project.
+> **Scope:** This is a descriptive case-study project, not a representative survey or a trained machine-learning fraud detector. The dataset contains 24 selected records from different evidence types, including documented victim cases, police cases, institutional advisories, case studies, and one illustrative example. Findings describe only the records collected for this project.
+
+## View the dashboard
+
+### [Open the interactive Internship Scam Analysis Dashboard](https://htmlpreview.github.io/?https://github.com/ganesh9193singh-sketch/Internship-Data-Analysis-Projects./blob/main/dashboard/index.html)
+
+The dashboard opens in a browser view, so you can explore the charts without opening the HTML code. It loads Plotly from a public CDN and therefore requires an internet connection.
+
+## Project folder structure
+
+```
+Internship-Data-Analysis-Projects/
+│
+├── dashboard/
+│   └── index.html
+│
+├── data/
+│   ├── raw/
+│   │   └── internship_scam_dataset_raw.xlsx
+│   └── processed/
+│       └── cases_clean.csv
+│
+├── notebooks/
+│   └── Internship_scam_analysis.ipynb
+│
+├── reports/
+│   └── internship_scam_analysis.xlsx
+│
+├── .gitignore
+├── README.md
+└── requirements.txt
+```
 
 ## Project objectives
 
-- Examine the types of internship and recruitment-related fraud represented in the collected records.
-- Identify commonly documented warning signs, such as upfront fee requests, impersonation, and informal contact channels.
+- Examine internship and recruitment-related fraud patterns in the collected records.
+- Identify documented warning signs such as upfront fee requests, impersonation, and informal contact channels.
 - Compare scam families, contact channels, locations, and reported amounts where information is available.
-- Translate the findings into practical verification and safety recommendations for students.
+- Present practical verification and safety recommendations for students.
 
-## Repository contents
+## Files and folders
 
-| File | Purpose |
+| Folder / file | Purpose |
 |---|---|
-| [Internship_scam_analysis.ipynb](./Internship_scam_analysis.ipynb) | Python notebook for data checks, descriptive analysis, visualisations, and findings. |
-| [internship_scam_dataset_raw.xlsx](./internship_scam_dataset_raw.xlsx) | Source workbook containing the collected case records and supporting reference sheets. |
-| [cases_clean.csv](./cases_clean.csv) | Cleaned case-level dataset used for analysis. |
-| [internship_scam_analysis.xlsx](./internship_scam_analysis.xlsx) | Analysis workbook with summary tables, cleaned cases, red-flag profiles, channel analysis, references, and a data dictionary. |
-| [internship_scam_dashboard.html](./internship_scam_dashboard.html) | Interactive browser dashboard summarising selected findings. |
-| [requirements.txt](./requirements.txt) | Python packages required to run the notebook. |
-| [.gitignore](./.gitignore) | Excludes generated outputs and temporary files from version control. |
+| [Dashboard](./dashboard/index.html) | Interactive visual summary of selected findings. |
+| [Notebook](./notebooks/Internship_scam_analysis.ipynb) | Python analysis, data checks, visualisations, and findings. |
+| [Raw data](./data/raw/internship_scam_dataset_raw.xlsx) | Original collected case records and supporting reference sheets. |
+| [Processed data](./data/processed/cases_clean.csv) | Cleaned case-level dataset used in the analysis. |
+| [Excel report](./reports/internship_scam_analysis.xlsx) | Summary tables, cleaned cases, red-flag profiles, channel analysis, references, and data dictionary. |
+| [Requirements](./requirements.txt) | Python packages needed to run the notebook. |
 
 ## Tools and technologies
 
-- Python
-- Jupyter Notebook
-- pandas and NumPy
-- Matplotlib
-- Excel
-- HTML and Plotly (dashboard)
+- Python, Jupyter Notebook
+- pandas, NumPy, Matplotlib
+- Microsoft Excel
+- HTML and Plotly
 
-## How to run the analysis
+## Run the notebook
 
 1. Download or clone this repository.
 2. Install Python 3.10 or later.
-3. Install dependencies:
+3. Install the required packages:
 
    ```bash
    pip install -r requirements.txt
    ```
 
-4. Open `Internship_scam_analysis.ipynb` in Jupyter Notebook or JupyterLab.
-5. Keep the notebook and `internship_scam_analysis.xlsx` in the same folder.
-6. Run all cells from top to bottom.
+4. Open `notebooks/Internship_scam_analysis.ipynb` in Jupyter Notebook or JupyterLab.
+5. Run the notebook cells from top to bottom.
 
-The notebook creates `charts/`, `dashboard/`, and `exports/` folders for generated outputs.
-
-## Dashboard
-
-Open [internship_scam_dashboard.html](./internship_scam_dashboard.html) in a modern web browser. The dashboard loads Plotly from a public CDN, so an internet connection is required for its interactive charts.
+The notebook reads the source workbook from `data/raw/` and uses the cleaned data in `data/processed/`. Generated charts and exports can be saved locally and are excluded from version control where configured.
 
 ## Key analysis areas
 
@@ -64,23 +87,22 @@ Open [internship_scam_dashboard.html](./internship_scam_dashboard.html) in a mod
 
 ## Important limitations
 
-- The dataset is small and selected; it must not be used to estimate the prevalence of scams in the wider population.
-- The records are not all the same evidence type. Advisories, case studies, police cases, and victim reports are distinguished in the source data.
-- Some records concern broader recruitment or cyber-fraud risks rather than a conventional internship scam. Check each record's `scam_type`, `evidence_type`, and notes before drawing conclusions.
+- The dataset is small and selected; it cannot estimate scam prevalence in the wider population.
+- Records represent different evidence types. Advisories, case studies, police cases, and victim reports should not be treated as equivalent.
+- Some records concern broader recruitment or cyber-fraud risks rather than a conventional internship scam.
 - Missing values are not assumed to be zero. A zero red-flag value means the source did not document that indicator; it does not prove the indicator was absent.
 - Reported amounts remain in their original currencies and should not be directly compared across currencies.
-- The top-three red-flag screen's reported coverage is descriptive only. It is **not** accuracy, precision, recall, or validated real-world detection performance. There is no verified non-scam comparison group or independent test set.
+- The top-three red-flag screen is descriptive only. It is not accuracy, precision, recall, or validated real-world detection performance.
 - This project does not provide legal advice or verify the current status of any named organisation. Verify offers independently through official channels.
 
 ## Student safety checklist
 
 - Do not pay a recruiter to receive an internship, offer letter, interview, or certificate.
-- Verify the organisation using contact details found independently on its official website.
+- Verify an organisation using contact details found independently on its official website.
 - Confirm the role, responsibilities, supervisor, and selection process through an official channel.
 - Do not share passwords, one-time passcodes, banking details, or sensitive identity documents with unverified contacts.
 - Keep relevant messages and payment records and report suspected cyber fraud through official government channels.
 
 ---
 
-**Project:** Internship Scam Analysis  
-**Repository focus:** This repository contains only the Internship Scam Analysis project. A separate EdTech Market Analysis project will be maintained in a different repository.
+**Repository focus:** This repository contains only the Internship Scam Analysis project. The EdTech Market Analysis project will be maintained separately.
