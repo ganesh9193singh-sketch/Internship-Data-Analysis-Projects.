@@ -6,7 +6,7 @@ A student-focused data analysis project examining reported internship, recruitme
 
 ## Open the interactive dashboard
 
-**[Open the dashboard preview in your browser](https://htmlpreview.github.io/?https://raw.githubusercontent.com/ganesh9193singh-sketch/Internship-Data-Analysis-Projects./main/dashboard/index.html)**
+**[Open the dashboard preview in your browser](https://htmlpreview.github.io/?https://github.com/ganesh9193singh-sketch/Internship-Data-Analysis-Projects./blob/main/dashboard/index.html)**
 
 The preview opens the HTML page rather than displaying its source. The charts use Plotly from a public CDN, so an internet connection is required.
 
