@@ -4,11 +4,13 @@ A student-focused data analysis project examining reported internship, recruitme
 
 > **Scope:** This is a descriptive case-study project, not a representative survey or a trained machine-learning fraud detector. The dataset contains 24 selected records from different evidence types, including documented victim cases, police cases, institutional advisories, case studies, and one illustrative example. Findings describe only the records collected for this project.
 
-## View the dashboard
+## Open the interactive dashboard
 
-### [Open the interactive Internship Scam Analysis Dashboard](https://htmlpreview.github.io/?https://github.com/ganesh9193singh-sketch/Internship-Data-Analysis-Projects./blob/main/dashboard/index.html)
+<https://htmlpreview.github.io/?https://github.com/ganesh9193singh-sketch/Internship-Data-Analysis-Projects./blob/main/dashboard/index.html>
 
-The dashboard opens in a browser view, so you can explore the charts without opening the HTML code. It loads Plotly from a public CDN and therefore requires an internet connection.
+**[Launch the interactive Internship Scam Analysis Dashboard](https://htmlpreview.github.io/?https://github.com/ganesh9193singh-sketch/Internship-Data-Analysis-Projects./blob/main/dashboard/index.html)**
+
+The dashboard opens as a browser page instead of showing the HTML source. Its Plotly charts support hover details, zooming, panning, and chart controls. An internet connection is required because Plotly is loaded from its public CDN.
 
 ## Project folder structure
 
