@@ -1,27 +1,140 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive descriptive analysis of selected internship and recruitment scam records.">
 <title>Internship Scam Analysis Dashboard</title>
 <style>
-body{margin:0;background:#f7f8fa;color:#172033;font-family:Arial,sans-serif} .wrap{max-width:1400px;margin:auto;padding:24px}
-h1{margin:0 0 8px} .sub{color:#5b6472;line-height:1.5;margin-bottom:18px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}
-.card{background:white;border:1px solid #e2e6ec;border-radius:10px;padding:16px} .num{font-size:27px;font-weight:700} .label{color:#5b6472;font-size:13px;margin-top:6px}
-.panel{background:white;border:1px solid #e2e6ec;border-radius:10px;padding:8px}
-.note{background:#fff7e6;border-left:4px solid #d97706;padding:14px 16px;line-height:1.55;margin-top:16px}
-.small{font-size:13px;color:#5b6472;line-height:1.5} a{color:#1d5fa7}
-</style></head><body><main class="wrap">
-<h1>Internship Scam Analysis — Student-Focused Investigation</h1>
-<div class="sub">Descriptive review of the supplied case collection. The charts count records in this dataset; they do not estimate the prevalence of scams in the wider population.</div>
-<section class="cards">
-<div class="card"><div class="num">24</div><div class="label">records in the dataset</div></div>
-<div class="card"><div class="num">20/24</div><div class="label">records documenting an upfront fee</div></div>
-<div class="card"><div class="num">15/24</div><div class="label">records documenting a fake / spoofed entity</div></div>
-<div class="card"><div class="num">22/23 (95.7%)</div><div class="label">non-illustrative records matching the selected 3-flag screen</div></div>
+:root{--ink:#17243a;--muted:#64748b;--line:#e5eaf2;--paper:#fff;--canvas:#f5f8fc;--blue:#2563eb;--shadow:0 8px 28px rgba(30,64,120,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1440px;margin:auto;padding:30px 28px 48px}
+.topline{height:6px;background:linear-gradient(90deg,#2563eb,#06b6d4,#8b5cf6,#f97316)}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin:8px 0 22px}
+.eyebrow{color:#2563eb;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:9px}
+h1{font-size:clamp(26px,3vw,38px);line-height:1.15;margin:0 0 10px;letter-spacing:-.8px}
+.subtitle{max-width:900px;color:var(--muted);font-size:15px;line-height:1.65}
+.status{white-space:nowrap;background:#eaf2ff;color:#1d4ed8;border:1px solid #cfe0ff;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:700}
+.section-title{font-size:19px;margin:28px 0 13px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:19px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent)}
+.kpi .value{font-size:30px;font-weight:800;letter-spacing:-.8px;margin:0 0 5px}
+.kpi .label{font-size:13px;line-height:1.45;color:var(--muted)}
+.kpi .tag{font-size:11px;color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.7px;margin-bottom:9px}
+.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.chart-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 16px 8px;box-shadow:var(--shadow);min-width:0}
+.chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:3px 5px 0}
+.chart-head h3{font-size:16px;margin:0 0 5px}
+.chart-head p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}
+.chart{height:355px;width:100%}
+.chart.wide{height:400px}
+.note{background:#fff;border:1px solid #f6d9a8;border-left:5px solid #f59e0b;border-radius:12px;padding:16px 18px;margin-top:20px;line-height:1.65;color:#60451a;font-size:13px}
+.recommendations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 16px;font-size:13px;line-height:1.6;color:#42526a}
+.tip strong{display:block;color:#17243a;margin-bottom:4px}
+.footer{color:#718096;font-size:12px;line-height:1.7;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.error{display:none;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;padding:16px;border-radius:12px;margin:16px 0}
+a{color:#2563eb}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-grid{grid-template-columns:1fr}.chart{height:330px}}
+@media(max-width:560px){.wrap{padding:22px 14px 34px}header{display:block}.status{display:inline-block;margin-top:14px}.kpis{grid-template-columns:1fr 1fr;gap:9px}.kpi{padding:14px}.kpi .value{font-size:24px}.chart{height:320px}.recommendations{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<main class="wrap">
+<header>
+<div>
+<div class="eyebrow">Student safety • Descriptive analytics</div>
+<h1>Internship Scam Analysis</h1>
+<div class="subtitle">A student-focused investigation of selected internship, recruitment and related fraud records. Explore the patterns, recorded contact channels and documented warning signs in this case collection.</div>
+</div>
+<div class="status">● Interactive dashboard</div>
+</header>
+
+<h2 class="section-title">Dataset snapshot</h2>
+<section class="kpis">
+<div class="kpi" style="--accent:#2563eb"><div class="tag">Case collection</div><div class="value">24</div><div class="label">Total records included in the dataset</div></div>
+<div class="kpi" style="--accent:#f97316"><div class="tag">Payment warning</div><div class="value">20 / 24</div><div class="label">Records documenting an upfront fee</div></div>
+<div class="kpi" style="--accent:#8b5cf6"><div class="tag">Impersonation</div><div class="value">15 / 24</div><div class="label">Records documenting a fake or spoofed entity</div></div>
+<div class="kpi" style="--accent:#0d9488"><div class="tag">Selected red-flag screen</div><div class="value">95.7%</div><div class="label">22 of 23 non-illustrative records matched the selected 3-flag screen</div></div>
 </section>
-<section class="panel"><div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
-        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.3.1.min.js" integrity="sha256-4rD3fugVb/nVJYUv5Ky3v+fYXoouHaBSP20WIJuEiWg=" crossorigin="anonymous"></script>                <div id="139e2b38-d2b7-47c2-8a13-9153e519e387" class="plotly-graph-div" style="height:850px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("139e2b38-d2b7-47c2-8a13-9153e519e387")) {                    Plotly.newPlot(                        "139e2b38-d2b7-47c2-8a13-9153e519e387",                        [{"hovertemplate":"%{y}: %{x} records\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#2878B5"},"orientation":"h","x":{"dtype":"i1","bdata":"AwQFBgY="},"y":["Students as mules \u002f sham schemes","Fee-based fake internship","Impersonation of institutions\u002fbrands","Fake job \u002f offer-letter rackets","Task & deposit scams"],"type":"bar","xaxis":"x","yaxis":"y"},{"hovertemplate":"%{x}: %{y} records\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#2878B5"},"x":["India","Hong Kong","China"],"y":{"dtype":"i1","bdata":"FAMB"},"type":"bar","xaxis":"x2","yaxis":"y2"},{"hovertemplate":"%{y}: %{x} records\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#2878B5"},"orientation":"h","x":{"dtype":"i1","bdata":"AwMCAgEBAQEBAQ=="},"y":["Email","WhatsApp","LinkedIn","Call centre \u002f fake portal","University job portal","WhatsApp + Instagram","WhatsApp + Telegram","Phone \u002f video call","Telegram","Social media post"],"type":"bar","xaxis":"x3","yaxis":"y3"},{"hovertemplate":"%{y}: %{x:.1f}%\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#D97706"},"orientation":"h","x":{"dtype":"f8","bdata":"qqqqqqqqIECqqqqqqqogQFZVVVVV1TRAVlVVVVXVNEAAAAAAAAA5QKuqqqqqKj1AqqqqqqqqQEAAAAAAAEBPQFZVVVVV1VRA"},"y":["Job-portal data misuse","Personal data harvesting","Staged interview \u002f induction","Forged documents","Task-and-deposit pattern","Informal contact channel","Fee with respectable label","Fake \u002f spoofed entity","Upfront fee \u002f deposit"],"type":"bar","xaxis":"x4","yaxis":"y4"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,0.44],"title":{"text":"Records"}},"yaxis":{"anchor":"x","domain":[0.58,1.0],"title":{"text":""}},"xaxis2":{"anchor":"y2","domain":[0.56,1.0]},"yaxis2":{"anchor":"x2","domain":[0.58,1.0],"title":{"text":""}},"xaxis3":{"anchor":"y3","domain":[0.0,0.44],"title":{"text":"Records"}},"yaxis3":{"anchor":"x3","domain":[0.0,0.42]},"xaxis4":{"anchor":"y4","domain":[0.56,1.0],"title":{"text":"Share of all records (%)"}},"yaxis4":{"anchor":"x4","domain":[0.0,0.42]},"annotations":[{"font":{"size":16},"showarrow":false,"text":"Cases by scam family","x":0.22,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Records by country","x":0.78,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Recorded contact channels","x":0.22,"xanchor":"center","xref":"paper","y":0.42,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Documented red flags (% of 24 records)","x":0.78,"xanchor":"center","xref":"paper","y":0.42,"yanchor":"bottom","yref":"paper"}],"margin":{"l":40,"r":30,"t":90,"b":50},"title":{"text":"Internship Scam Analysis — Descriptive Dashboard"},"height":850,"showlegend":false},                        {"responsive": true}                    )                };            </script>        </div></section>
-<div class="note"><b>Important interpretation:</b> The selected three-flag screen matches 22 of 23 non-illustrative records (95.7%) in this selected dataset. This is descriptive coverage only — not model accuracy, precision, recall or validated real-world detection effectiveness. The dataset has no verified non-scam comparison group or independent test labels. A zero flag means the source did not document that feature, not necessarily that it was absent.</div>
-<h2>Practical recommendations for students</h2>
-<ul><li>Treat requests for payment in exchange for an internship, offer letter or certificate as a serious warning sign.</li><li>Verify employers using independently found official contact details and company websites.</li><li>Do not share passwords, one-time passcodes, banking information or identity documents with unverified recruiters.</li><li>Keep messages and payment records and report suspected cyber fraud through official channels.</li></ul>
-<p class="small">Scope note: the 24 records mix documented victim cases, police cases, institutional advisories, a case study and one illustrative example. Amounts remain in their original currencies. The analysis is a small selected case study, not a representative survey.</p>
-</main></body></html>
+
+<h2 class="section-title">Explore the patterns</h2>
+<div id="chart-error" class="error">The chart library could not be loaded. Please check your internet connection or open this page in a browser that allows the Plotly CDN.</div>
+<section class="chart-grid">
+<article class="chart-card"><div class="chart-head"><div><h3>Records by scam family</h3><p>Number of records grouped by descriptive case category</p></div></div><div id="familyChart" class="chart"></div></article>
+<article class="chart-card"><div class="chart-head"><div><h3>Records by country</h3><p>Geographic distribution in the selected collection</p></div></div><div id="countryChart" class="chart"></div></article>
+<article class="chart-card"><div class="chart-head"><div><h3>Recorded contact channels</h3><p>Channels documented in the case records</p></div></div><div id="channelChart" class="chart wide"></div></article>
+<article class="chart-card"><div class="chart-head"><div><h3>Documented warning signs</h3><p>Share of all 24 records where each indicator was documented</p></div></div><div id="flagsChart" class="chart wide"></div></article>
+</section>
+
+<div class="note"><strong>How to interpret these results:</strong> The selected three-flag screen matches 22 of 23 non-illustrative records (95.7%) in this selected dataset. This is descriptive coverage only — not model accuracy, precision, recall or validated real-world detection effectiveness. The dataset has no verified non-scam comparison group or independent test labels. A zero flag means the source did not document that feature; it does not prove the feature was absent.</div>
+
+<h2 class="section-title">Practical recommendations for students</h2>
+<section class="recommendations">
+<div class="tip"><strong>1. Be cautious about payment requests</strong>Treat requests for money in exchange for an internship, offer letter, interview or certificate as a serious warning sign.</div>
+<div class="tip"><strong>2. Verify the organisation</strong>Use contact details found independently on the organisation's official website, not only details supplied by a recruiter.</div>
+<div class="tip"><strong>3. Protect personal information</strong>Do not share passwords, one-time passcodes, banking information or sensitive identity documents with unverified contacts.</div>
+<div class="tip"><strong>4. Keep records and report concerns</strong>Preserve relevant messages and payment records, and report suspected cyber fraud through official channels.</div>
+</section>
+
+<footer class="footer">Scope note: This dataset contains 24 selected records from different evidence types, including documented victim cases, police cases, institutional advisories, a case study and one illustrative example. It is not a representative survey and cannot estimate scam prevalence in the wider population. Amounts remain in their original currencies and should not be directly compared across currencies.<br><br>Charts are interactive: hover for values, drag to zoom, double-click to reset, and use the chart toolbar to download a chart image.</footer>
+</main>
+<script>
+(function(){
+  const urls=[
+    "https://cdn.plot.ly/plotly-2.35.2.min.js",
+    "https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"
+  ];
+  function load(index){
+    if(index>=urls.length){document.getElementById("chart-error").style.display="block";return;}
+    const s=document.createElement("script");s.src=urls[index];s.async=true;
+    s.onload=function(){if(window.Plotly){drawCharts();}else{load(index+1);}};
+    s.onerror=function(){load(index+1);};
+    document.head.appendChild(s);
+  }
+  function drawCharts(){
+    const colors=["#2563eb","#06b6d4","#8b5cf6","#f97316","#10b981","#ec4899","#eab308","#64748b","#14b8a6","#a855f7"];
+    const common={paper_bgcolor:"#ffffff",plot_bgcolor:"#ffffff",font:{family:"Inter, Segoe UI, Arial, sans-serif",color:"#334155",size:12},margin:{l:155,r:25,t:18,b:48},hoverlabel:{bgcolor:"#17243a",font:{color:"#fff"}},xaxis:{gridcolor:"#edf1f7",zerolinecolor:"#edf1f7",titlefont:{color:"#64748b"}},yaxis:{automargin:true}};
+    const config={responsive:true,displaylogo:false,modeBarButtonsToRemove:["lasso2d","select2d"],toImageButtonOptions:{format:"png",filename:"internship-scam-chart",height:700,width:1100,scale:2}};
+    const jobs=[
+      Plotly.newPlot("familyChart",[{
+        type:"bar",orientation:"h",
+        y:["Students as mules / sham schemes","Fee-based fake internship","Impersonation of institutions / brands","Fake job / offer-letter rackets","Task & deposit scams"],
+        x:[3,4,5,6,6],marker:{color:["#2563eb","#06b6d4","#8b5cf6","#f97316","#10b981"],line:{color:"#fff",width:1}},
+        text:[3,4,5,6,6],textposition:"outside",cliponaxis:false,
+        hovertemplate:"%{y}<br><b>%{x}</b> records<extra></extra>"
+      }],{...common,margin:{l:210,r:35,t:18,b:45},xaxis:{...common.xaxis,title:"Number of records",rangemode:"tozero"},yaxis:{...common.yaxis,autorange:"reversed"}},config),
+      Plotly.newPlot("countryChart",[{
+        type:"pie",hole:.58,labels:["India","Hong Kong","China"],values:[20,3,1],
+        marker:{colors:["#2563eb","#06b6d4","#f97316"],line:{color:"#fff",width:3}},
+        textinfo:"label+percent",textposition:"outside",automargin:true,
+        hovertemplate:"%{label}<br><b>%{value}</b> records (%{percent})<extra></extra>"
+      }],{...common,margin:{l:20,r:20,t:20,b:20},showlegend:true,legend:{orientation:"h",y:-.12},annotations:[{text:"24<br><span style='font-size:11px;color:#64748b'>records</span>",showarrow:false,font:{size:23,color:"#17243a"}}]},config),
+      Plotly.newPlot("channelChart",[{
+        type:"bar",orientation:"h",
+        y:["Email","WhatsApp","LinkedIn","Call centre / fake portal","University job portal","WhatsApp + Instagram","WhatsApp + Telegram","Phone / video call","Telegram","Social media post"],
+        x:[3,3,2,2,1,1,1,1,1,1],
+        marker:{color:["#2563eb","#06b6d4","#8b5cf6","#f97316","#10b981","#ec4899","#eab308","#64748b","#14b8a6","#a855f7"]},
+        text:[3,3,2,2,1,1,1,1,1,1],textposition:"outside",cliponaxis:false,
+        hovertemplate:"%{y}<br><b>%{x}</b> records<extra></extra>"
+      }],{...common,margin:{l:190,r:35,t:18,b:45},xaxis:{...common.xaxis,title:"Number of records",rangemode:"tozero"},yaxis:{...common.yaxis,autorange:"reversed"}},config),
+      Plotly.newPlot("flagsChart",[{
+        type:"bar",orientation:"h",
+        y:["Job-portal data misuse","Personal data harvesting","Staged interview / induction","Forged documents","Task-and-deposit pattern","Informal contact channel","Fee with respectable label","Fake / spoofed entity","Upfront fee / deposit"],
+        x:[8.3,8.3,20.8,20.8,25.0,29.2,33.3,62.5,83.3],
+        marker:{color:["#0ea5e9","#38bdf8","#6366f1","#8b5cf6","#a855f7","#d946ef","#ec4899","#f97316","#ef4444"]},
+        text:["8.3%","8.3%","20.8%","20.8%","25.0%","29.2%","33.3%","62.5%","83.3%"],
+        textposition:"outside",cliponaxis:false,
+        hovertemplate:"%{y}<br><b>%{x:.1f}%</b> of records<extra></extra>"
+      }],{...common,margin:{l:220,r:45,t:18,b:55},xaxis:{...common.xaxis,title:"Share of all records (%)",range:[0,100]},yaxis:{...common.yaxis,autorange:"reversed"}},config)
+    ];
+    Promise.all(jobs).catch(function(){document.getElementById("chart-error").style.display="block";});
+  }
+  load(0);
+})();
+</script>
+</body>
+</html>
