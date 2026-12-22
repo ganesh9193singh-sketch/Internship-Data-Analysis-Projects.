@@ -6,9 +6,11 @@ A student-focused data analysis project examining reported internship, recruitme
 
 ## Open the interactive dashboard
 
-**[Launch the interactive Internship Scam Analysis Dashboard](https://htmlpreview.github.io/?https://github.com/ganesh9193singh-sketch/Internship-Data-Analysis-Projects./blob/main/dashboard/index.html)**
+**[Open the live interactive dashboard on GitHub Pages](https://ganesh9193singh-sketch.github.io/Internship-Data-Analysis-Projects./)**
 
-The dashboard opens as a browser page instead of showing the HTML source. Its Plotly charts support hover details, zooming, panning, and chart controls. An internet connection is required because Plotly is loaded from its public CDN.
+If GitHub Pages is still publishing or the live page is not available yet, use the [browser preview](https://htmlpreview.github.io/?https://github.com/ganesh9193singh-sketch/Internship-Data-Analysis-Projects./blob/main/dashboard/index.html).
+
+The dashboard has colourful interactive Plotly charts with hover details, zoom, pan and chart-image export. It uses a white background and adapts to mobile and desktop screens. An internet connection is required to load Plotly.
 
 ## Project folder structure
 
